@@ -17,6 +17,26 @@ cho **dữ liệu bảng** (Home Credit Default Risk) và **dữ liệu văn b�
 
 Dữ liệu thô không được đưa lên GitHub. Danh sách ID chia tập nằm ở `data/splits/` để tái lập.
 
+### Chuẩn bị Home Credit bằng Kaggle API
+
+Notebook `book/tabular/01_data_overview.ipynb`, mục **1.1. Chuẩn bị Home Credit bằng Kaggle API**,
+tự tạo `data/raw/home_credit/`, tải hai CSV còn thiếu và giải nén nếu cần.
+Nếu đã có đủ hai CSV không rỗng, notebook dùng lại dữ liệu và không gọi Kaggle.
+
+Trước lần tải đầu tiên:
+
+1. Đăng nhập Kaggle và **chấp nhận luật cuộc thi** tại [Home Credit Rules](https://www.kaggle.com/competitions/home-credit-default-risk/rules).
+2. Vào [Kaggle API settings](https://www.kaggle.com/settings/api), tạo token rồi lưu vào
+   `~/.kaggle/access_token` (Windows: `%USERPROFILE%\.kaggle\access_token`),
+   hoặc cấu hình biến môi trường `KAGGLE_API_TOKEN` trước khi mở Jupyter.
+   Nếu dùng **Legacy API Credentials**, đặt file `kaggle.json` tại `~/.kaggle/kaggle.json`.
+3. Cài `requirements.txt` theo hướng dẫn bên dưới rồi chạy notebook từ trên xuống.
+
+Token là thông tin riêng của người chạy: không chèn vào notebook, output hoặc commit lên GitHub.
+Xem [hướng dẫn xác thực Kaggle](https://github.com/Kaggle/kaggle-cli/blob/main/docs/README.md#authentication).
+Nếu tải thất bại, kiểm tra kết nối, token và quyền truy cập sau khi chấp nhận luật, rồi chạy lại cell.
+File tải dở được giữ trong thư mục tạm và dọn khi cell kết thúc; CSV hoàn tất được dùng lại.
+
 ## Cấu trúc
 
 ```text

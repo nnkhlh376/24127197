@@ -13,3 +13,5 @@ book/_build/
 # Khóa truy cập
 .env
 kaggle.json
+.kaggle/
+access_token
