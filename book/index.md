@@ -1,6 +1,6 @@
 # Đồ án Tiền xử lý dữ liệu
 
-**Sinh viên:** *(họ tên)* — **MSSV:** 24127197
+**Sinh viên:** *Nguyễn Khánh Linh* — **MSSV:** 24127197
 **Môn:** Khai thác dữ liệu — HCMUS
 **Đề bài:** <https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/>
 

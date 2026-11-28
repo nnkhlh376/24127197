@@ -1,5 +1,7 @@
 # Đồ án Tiền xử lý dữ liệu — 24127197
 
+**Sinh viên:** Nguyễn Khánh Linh — **MSSV:** 24127197
+
 Đồ án môn Khai thác dữ liệu (HCMUS): cài đặt, so sánh và giải thích các kỹ thuật tiền xử lý
 cho **dữ liệu bảng** (Home Credit Default Risk) và **dữ liệu văn bản** (IMDb Movie Reviews).
 
