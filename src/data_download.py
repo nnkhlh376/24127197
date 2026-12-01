@@ -67,3 +67,26 @@ def prepare_home_credit(data_dir):
     for name, settings in REQUIRED_FILES.items():
         validate_csv(data_dir / name, *settings)
         print('Sẵn sàng:', name)
+
+
+IMDB_SPLITS = ('train', 'test')
+
+
+def prepare_imdb(data_dir):
+    """Tải IMDb (stanfordnlp/imdb) từ Hugging Face một lần, lưu train/test thành Parquet; bỏ split `unsupervised`."""
+    data_dir = Path(data_dir)
+    data_dir.mkdir(parents=True, exist_ok=True)
+    targets = {split: data_dir / f'imdb_{split}.parquet' for split in IMDB_SPLITS}
+    if all(path.is_file() for path in targets.values()):
+        print('Đã có IMDb dạng Parquet; dùng lại dữ liệu trên máy, không gọi Hugging Face.')
+    else:
+        # Import muộn: chỉ cần thư viện `datasets` và mạng khi chưa có dữ liệu.
+        import datasets
+        datasets.disable_progress_bars()
+        print('Đang tải stanfordnlp/imdb từ Hugging Face...')
+        dataset = datasets.load_dataset('stanfordnlp/imdb', cache_dir=str(data_dir / 'hf_cache'))
+        for split, path in targets.items():
+            dataset[split].to_pandas().to_parquet(path, index=False)
+    for split, path in targets.items():
+        print(f'Sẵn sàng: imdb_{split}.parquet')
+    return targets
