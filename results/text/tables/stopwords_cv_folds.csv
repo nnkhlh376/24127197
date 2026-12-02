@@ -1,0 +1,46 @@
+mô hình,nhánh,fold,f1_macro,accuracy
+NB unigram,giữ nguyên,0,0.8425480769230769,0.8428
+NB unigram,giữ nguyên,1,0.8532696976222764,0.8534
+NB unigram,giữ nguyên,2,0.8390564757040017,0.8394
+NB unigram,giữ nguyên,3,0.8458300677338589,0.846
+NB unigram,giữ nguyên,4,0.848263437093384,0.8484
+NB unigram,bỏ stop words (NLTK),0,0.8613478168643551,0.8614
+NB unigram,bỏ stop words (NLTK),1,0.8679552949446565,0.868
+NB unigram,bỏ stop words (NLTK),2,0.8598993741264727,0.86
+NB unigram,bỏ stop words (NLTK),3,0.8663691259228532,0.8664
+NB unigram,bỏ stop words (NLTK),4,0.8643702916686871,0.8644
+NB unigram,"bỏ stop words, giữ phủ định",0,0.8599394041838261,0.86
+NB unigram,"bỏ stop words, giữ phủ định",1,0.8649260389018611,0.865
+NB unigram,"bỏ stop words, giữ phủ định",2,0.8596720152648021,0.8598
+NB unigram,"bỏ stop words, giữ phủ định",3,0.8643520565908815,0.8644
+NB unigram,"bỏ stop words, giữ phủ định",4,0.8649609737214055,0.865
+NB unigram + bigram,giữ nguyên,0,0.8735247016663841,0.8736
+NB unigram + bigram,giữ nguyên,1,0.8799557468865322,0.88
+NB unigram + bigram,giữ nguyên,2,0.8727266905737705,0.8728
+NB unigram + bigram,giữ nguyên,3,0.8725784657607136,0.8726
+NB unigram + bigram,giữ nguyên,4,0.8739806232606325,0.874
+NB unigram + bigram,bỏ stop words (NLTK),0,0.8797919172085131,0.8798
+NB unigram + bigram,bỏ stop words (NLTK),1,0.890198414465105,0.8902
+NB unigram + bigram,bỏ stop words (NLTK),2,0.8841859865043671,0.8842
+NB unigram + bigram,bỏ stop words (NLTK),3,0.883399771463552,0.8834
+NB unigram + bigram,bỏ stop words (NLTK),4,0.8773958755972551,0.8774
+NB unigram + bigram,"bỏ stop words, giữ phủ định",0,0.8845850006666867,0.8846
+NB unigram + bigram,"bỏ stop words, giữ phủ định",1,0.8877924551646853,0.8878
+NB unigram + bigram,"bỏ stop words, giữ phủ định",2,0.8853755666557883,0.8854
+NB unigram + bigram,"bỏ stop words, giữ phủ định",3,0.8839988121478364,0.884
+NB unigram + bigram,"bỏ stop words, giữ phủ định",4,0.8805999570159845,0.8806
+LR unigram (nhị phân),giữ nguyên,0,0.8815998295037545,0.8816
+LR unigram (nhị phân),giữ nguyên,1,0.8779887554437017,0.878
+LR unigram (nhị phân),giữ nguyên,2,0.8817954562173369,0.8818
+LR unigram (nhị phân),giữ nguyên,3,0.8755894698927318,0.8756
+LR unigram (nhị phân),giữ nguyên,4,0.8783992995799657,0.8784
+LR unigram (nhị phân),bỏ stop words (NLTK),0,0.8833999953359999,0.8834
+LR unigram (nhị phân),bỏ stop words (NLTK),1,0.879792686587052,0.8798
+LR unigram (nhị phân),bỏ stop words (NLTK),2,0.8801821663136341,0.8802
+LR unigram (nhị phân),bỏ stop words (NLTK),3,0.8813823449482221,0.8814
+LR unigram (nhị phân),bỏ stop words (NLTK),4,0.8767992903639126,0.8768
+LR unigram (nhị phân),"bỏ stop words, giữ phủ định",0,0.8827993249241115,0.8828
+LR unigram (nhị phân),"bỏ stop words, giữ phủ định",1,0.880992759599494,0.881
+LR unigram (nhị phân),"bỏ stop words, giữ phủ định",2,0.8837838180588264,0.8838
+LR unigram (nhị phân),"bỏ stop words, giữ phủ định",3,0.8807766322199151,0.8808
+LR unigram (nhị phân),"bỏ stop words, giữ phủ định",4,0.8769999950799998,0.877
