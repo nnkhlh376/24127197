@@ -21,6 +21,11 @@ nltk==3.10.4
 #   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 torch==2.15.0
 
-# Sẽ bổ sung khi tới các phần sau: imbalanced-learn (bảng), sentence-transformers (text/05).
+# Sentence Transformer (text/05). Giảng viên cho phép thư viện Hugging Face (02/12).
+# tokenizers được cài kèm làm phụ thuộc nội bộ; notebook 02 không gọi nó (BPE tự cài).
+sentence-transformers==6.3.0
+transformers==5.25.1
+
+# Sẽ bổ sung khi tới các phần sau: imbalanced-learn (bảng).
 # Theo giảng viên (30/11), chỉ dùng thư viện đề liệt kê: word cloud, BPE, Word2Vec được tự cài,
-# không dùng wordcloud, tokenizers, gensim, umap-learn.
+# không dùng wordcloud, gensim, umap-learn.

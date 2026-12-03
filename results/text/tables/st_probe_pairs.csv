@@ -1,0 +1,10 @@
+loại,câu A,câu B,token TF-IDF A,token TF-IDF B,cos TF-IDF,cos ST
+đồng nghĩa,the movie was great,the film was excellent,movie great,film excellent,0.0,0.8781741857528687
+đồng nghĩa,the acting was terrible,the performances were awful,acting terrible,performances awful,0.0,0.718338131904602
+diễn đạt khác,a masterpiece of horror cinema,a truly scary and brilliant film,masterpiece horror cinema,truly scary brilliant film,0.0,0.7746893763542175
+phủ định,the movie was good,the movie was not good,movie good,movie not good,0.8537077903747559,0.819432258605957
+phủ định,this film is not bad at all,this film is quite good,film not bad,film quite good,0.1915944665670395,0.7284047603607178
+trái nghĩa,i loved this movie,i hated this movie,loved movie,hated movie,0.09075161069631577,0.7619185447692871
+trái nghĩa,the movie was good,the movie was bad,movie good,movie bad,0.3159641921520233,0.7920600771903992
+mỉa mai,"oh great, another two hours of my life wasted","a great film, worth every minute",oh great another two hours life wasted,great film worth every minute,0.08540000766515732,0.3100593388080597
+"cùng chủ đề, khác cảm xúc","the zombie scenes were genuinely terrifying, loved it","the zombie scenes were cheap and boring, hated it",zombie scenes genuinely terrifying loved,zombie scenes cheap boring hated,0.3260689973831177,0.7461763620376587
