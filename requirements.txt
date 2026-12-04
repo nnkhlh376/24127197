@@ -7,6 +7,7 @@ statsmodels==0.15.0
 matplotlib==3.11.2
 seaborn==0.13.2
 missingno==0.5.2
+imbalanced-learn==0.14.2
 kaggle==2.2.5
 jupyter==1.1.1
 ipykernel==7.4.0
@@ -26,6 +27,5 @@ torch==2.15.0
 sentence-transformers==6.3.0
 transformers==5.25.1
 
-# Sẽ bổ sung khi tới các phần sau: imbalanced-learn (bảng).
 # Theo giảng viên (30/11), chỉ dùng thư viện đề liệt kê: word cloud, BPE, Word2Vec được tự cài,
 # không dùng wordcloud, gensim, umap-learn.
