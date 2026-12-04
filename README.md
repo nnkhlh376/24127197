@@ -10,12 +10,16 @@ cho **dữ liệu bảng** (Home Credit Default Risk) và **dữ liệu văn b�
 
 ## Dữ liệu
 
-| Phần | Dataset | Nguồn | Đặt tại |
-|---|---|---|---|
-| Bảng | Home Credit — `application_train.csv`, `HomeCredit_columns_description.csv` | [Kaggle](https://www.kaggle.com/competitions/home-credit-default-risk/data) | `data/raw/home_credit/` |
-| Văn bản | IMDb (25.000 train / 25.000 test) | [Hugging Face](https://huggingface.co/datasets/stanfordnlp/imdb) | tải bằng thư viện `datasets` |
+| Phần | Dataset | Bài toán và nhãn | Kích thước | Nguồn | Đặt tại |
+|---|---|---|---|---|---|
+| Bảng | Home Credit Default Risk: `application_train.csv`, `HomeCredit_columns_description.csv` | Dự đoán khách hàng gặp khó khăn trả nợ; `TARGET` = 1 (8,07%) hoặc 0 | 307.511 dòng × 122 cột (số, phân loại, nhiều giá trị thiếu) | [Kaggle](https://www.kaggle.com/competitions/home-credit-default-risk/data) | `data/raw/home_credit/` |
+| Văn bản | IMDb Large Movie Review (`stanfordnlp/imdb`) | Phân loại cảm xúc review phim; `label` = 1 tích cực, 0 tiêu cực (cân bằng 50/50) | 25.000 train + 25.000 test (bỏ phần `unsupervised`) | [Hugging Face](https://huggingface.co/datasets/stanfordnlp/imdb) | `data/raw/imdb/` (Parquet) |
 
-Dữ liệu thô không được đưa lên GitHub. Danh sách ID chia tập nằm ở `data/splits/` để tái lập.
+**Điều khoản sử dụng.**
+- Home Credit là dữ liệu của một cuộc thi Kaggle: chỉ tải được sau khi đăng nhập và chấp nhận luật cuộc thi, và chỉ được dùng theo luật đó (phi thương mại). Không phân phối lại dữ liệu.
+- IMDb do Maas và cộng sự (2011) công bố cho nghiên cứu; khi dùng cần trích dẫn bài báo *Learning Word Vectors for Sentiment Analysis* (ACL 2011).
+
+Dữ liệu thô không được đưa lên GitHub (`data/raw/` và `data/processed/` nằm trong `.gitignore`). Danh sách ID chia tập của Home Credit nằm ở `data/splits/` để tái lập.
 
 ### Chuẩn bị Home Credit bằng Kaggle API
 
@@ -37,6 +41,10 @@ Xem [hướng dẫn xác thực Kaggle](https://github.com/Kaggle/kaggle-cli/blo
 Nếu tải thất bại, kiểm tra kết nối, token và quyền truy cập sau khi chấp nhận luật, rồi chạy lại cell.
 File tải dở được giữ trong thư mục tạm và dọn khi cell kết thúc; CSV hoàn tất được dùng lại.
 
+### Tải IMDb bằng Hugging Face
+
+Không cần tài khoản. Lần đầu chạy, hàm `load_imdb` trong `src/data_utils.py` (gọi từ notebook `book/text/01_data_overview_eda.ipynb`) tải `stanfordnlp/imdb` bằng thư viện `datasets` rồi lưu thành `data/raw/imdb/imdb_{train,test}.parquet`; các lần sau đọc lại file Parquet. Các notebook văn bản tự tải tài nguyên NLTK cần thiết (`punkt_tab`, `stopwords`, `wordnet`, ...), và notebook `text/05` tải mô hình `sentence-transformers/all-MiniLM-L6-v2` ở lần chạy đầu.
+
 ## Cấu trúc
 
 ```text
@@ -48,12 +56,29 @@ results/     bảng và hình từ thí nghiệm thật
 
 ## Chạy lại
 
-```bash
+Cần Python 3.12. Tạo môi trường ảo và cài thư viện với **version cố định** trong `requirements.txt`.
+
+Windows (PowerShell):
+
+```powershell
 python -m venv .venv
-.venv\Scripts\activate          # Windows
+.venv\Scripts\Activate.ps1
+pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 jupyter lab
 ```
+
+Linux / macOS:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu   # Linux; trên macOS bỏ --index-url
+pip install -r requirements.txt
+jupyter lab
+```
+
+Cài `torch` bản CPU trước để `pip` không kéo bản CUDA (vài GB); đồ án không cần GPU. Khi chạy notebook từ terminal bằng `jupyter nbconvert`, hãy kích hoạt `.venv` trước để kernel dùng đúng thư viện của môi trường này.
 
 Mở notebook trong `book/` và chạy từ trên xuống. Notebook tự tìm thư mục gốc repo,
 nên có thể mở từ bất kỳ thư mục con nào.

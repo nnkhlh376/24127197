@@ -6,7 +6,7 @@
 
 ## Mục tiêu
 
-> *(Viết 3–5 câu: đồ án làm gì, vì sao tiền xử lý quan trọng, cách tiếp cận so sánh thí nghiệm rồi chọn pipeline.)*
+Đồ án cài đặt, so sánh và giải thích các kỹ thuật tiền xử lý cho hai loại dữ liệu: **dữ liệu bảng** (hồ sơ vay tiêu dùng, dự đoán vỡ nợ) và **văn bản** (review phim, phân loại cảm xúc). Chất lượng của mô hình phụ thuộc nhiều vào cách dữ liệu được làm sạch và biểu diễn, nhưng không có kỹ thuật nào tốt nhất cho mọi bài toán. Vì vậy, với mỗi bước (giá trị thiếu, ngoại lai, chuẩn hóa, mã hóa, chọn đặc trưng, mất cân bằng; làm sạch, tách từ, stop words, dạng từ, vector hóa), đồ án thử nhiều phương án như những **thí nghiệm song song**, đo bằng cùng một mô hình và kiểm định thống kê, rồi mới chọn phương án đưa vào **pipeline cuối**. Pipeline cuối của mỗi phần được đánh giá một lần trên tập test dành riêng và so với baseline.
 
 ## Dữ liệu
 
@@ -17,7 +17,11 @@
 
 ## Nguyên tắc thí nghiệm
 
-> *(Tóm tắt: chia train/test trước, mọi bước fit trong fold, các phương pháp là nhánh song song cùng điều kiện, test chỉ đánh giá một lần.)*
+1. **Chia tập trước mọi thứ.** Dữ liệu bảng: 20% được tách làm test (phân tầng theo nhãn, `SEED = 42`) ngay ở notebook 01, danh sách ID lưu ở `data/splits/`. Văn bản: dùng train/test chính thức 25.000/25.000 của IMDb.
+2. **Mọi bước học từ dữ liệu chỉ `fit` trên phần train của fold.** Imputer, scaler, encoder, bộ chọn đặc trưng, sampler, từ vựng và IDF đều nằm trong `Pipeline` của scikit-learn hoặc imbalanced-learn, nên không có thông tin nào của fold kiểm tra lọt vào lúc huấn luyện.
+3. **Các phương án là nhánh song song.** Mỗi so sánh dùng cùng dữ liệu, cùng 5 fold (`StratifiedKFold`, `SEED = 42`) và cùng mô hình; chỉ bước đang xét thay đổi. Khác biệt được kiểm định bằng t-test ghép cặp theo fold, có hiệu chỉnh Bonferroni khi so nhiều cặp.
+4. **Chọn bằng CV, test mở một lần.** Siêu tham số (C, ngưỡng quyết định) được chọn bằng CV lồng hoặc xác suất out-of-fold. Tập test chỉ được dùng ở notebook pipeline cuối của mỗi phần, sau khi cấu hình đã chốt.
+5. **Không bịa số liệu.** Mọi điểm số và p-value trong book do code tính ra, được in ra và gán vào biến Python. Phép tính chậm (KNN-imputer, LOF, t-SNE, ...) chạy trên mẫu con phân tầng, và kích thước mẫu được ghi rõ ở từng chỗ.
 
 ## Nội dung
 
