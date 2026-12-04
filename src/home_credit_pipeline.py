@@ -1,5 +1,12 @@
-"""Tiền xử lý Home Credit theo các lựa chọn của notebook 02–05, dùng chung cho notebook 06 và 08."""
+"""Tiền xử lý Home Credit theo các lựa chọn của notebook 02–05, dùng chung cho notebook 06, 07 và 08;
+cùng các hàm đánh giá chiến lược chọn ngưỡng bằng CV lồng nhau (notebook 07 và 08)."""
+import warnings
+
+import numpy as np
+from joblib import Parallel, delayed
+from sklearn.base import clone
 from sklearn.compose import ColumnTransformer
+from sklearn.metrics import f1_score
 from sklearn.impute import SimpleImputer
 from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import Pipeline
@@ -52,3 +59,33 @@ def build_preprocessor(X, seed=42):
                                                    cv=StratifiedKFold(5, shuffle=True, random_state=seed))),
                           ('scale', StandardScaler())]), high),
     ])
+
+
+def best_threshold(y, proba, grid):
+    """Ngưỡng t trong ``grid`` cho F1-macro cao nhất khi dự đoán 1 với proba >= t (hòa thì lấy t nhỏ nhất)."""
+    scores = [f1_score(y, (proba >= t).astype(int), average='macro') for t in grid]
+    return float(grid[int(np.argmax(scores))])
+
+
+def _fit_predict(pipe, X, y, fit_idx, pred_idx):
+    warnings.filterwarnings('ignore', message='Found unknown categories')
+    return clone(pipe).fit(X.iloc[fit_idx], y[fit_idx]).predict_proba(X.iloc[pred_idx])[:, 1]
+
+
+def inner_oof_proba(pipe, X, y, folds, inner_splits=3, seed=42, n_jobs=5):
+    """Xác suất out-of-fold BÊN TRONG phần train của từng fold ngoài, để chọn ngưỡng mà không chạm fold đánh giá.
+
+    Với fold ngoài k = (tr, va): chia tr thành ``inner_splits`` fold phân tầng, fit ``pipe`` trên các fold trong
+    còn lại và dự đoán fold trong đang giữ. Không lần fit nào dùng dòng của va. Trả về list, phần tử k là mảng
+    dài len(tr) theo đúng thứ tự của tr.
+    """
+    jobs = []
+    for k, (tr, _) in enumerate(folds):
+        inner = StratifiedKFold(inner_splits, shuffle=True, random_state=seed)
+        jobs += [(k, b, tr[a], tr[b]) for a, b in inner.split(tr, y[tr])]
+    res = Parallel(n_jobs=n_jobs)(delayed(_fit_predict)(pipe, X, y, fit_idx, pred_idx)
+                                  for _, _, fit_idx, pred_idx in jobs)
+    out = [np.zeros(len(tr)) for tr, _ in folds]
+    for (k, b, _, _), p in zip(jobs, res):
+        out[k][b] = p
+    return out
