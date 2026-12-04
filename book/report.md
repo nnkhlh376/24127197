@@ -23,7 +23,7 @@ Mô hình đánh giá cố định là Logistic Regression để chỉ tiền x�
 | Chuẩn hóa ([05](tabular/05_scaling_encoding.ipynb)) | Min-Max, Z-score, Robust, Quantile (uniform/normal); Levene | **Z-score** | Z-score = Robust = Min-Max về AUC (0,7451); Quantile-normal kém hơn 0,0028 (p = 0,001) |
 | Mã hóa ([05](tabular/05_scaling_encoding.ipynb)) | One-Hot, Ordinal, Target (cross-fit), Binary, Frequency | **One-Hot** cho cột ít nhóm, **Target Encoding cross-fit** cho `ORGANIZATION_TYPE` (58 nhóm) | Target Encoding: AUC 0,7452, 1 cột, VIF 2,15 so với 3.078 của One-Hot. Minh họa rò rỉ: Target Encoding không cross-fit cho một cột nhiễu AUC 0,813, cross-fit về 0,506 |
 | Chọn đặc trưng ([06](tabular/06_feature_selection.ipynb)) | ANOVA F, Chi-square, MI, RF, GB, RFE-CV (tiền xử lý trong từng fold), PCA, t-SNE, **UMAP tự cài** | **40 đặc trưng theo Gradient Boosting**, chọn lại trong mỗi fold | F1-macro 0,5303 so với 0,5290 khi dùng cả 180 cột (p = 0,49) với ít hơn 4,5 lần số cột; PCA kém ở mọi k < 180 (p < 0,001); MI không ổn định (Jaccard top-20 giữa các fold 0,24); RFE theo hệ số LR sụp dưới 20 cột vì đa cộng tuyến. UMAP tự cài chạy toàn bộ 246.008 dòng trong 110 giây (t-SNE chậm hơn khoảng 6 lần ở 50.000 dòng); hai lớp không tách trong 2D (κ của `TARGET` 0,014), bố cục gắn chặt với các cột rời rạc và giá trị thiếu đã điền |
-| Mất cân bằng ([07](tabular/07_class_imbalance.ipynb)) | không xử lý, `class_weight`, Random Under/Over-sampling, SMOTE, ADASYN | **`class_weight="balanced"` + ngưỡng chọn bằng CV** | Ở ngưỡng 0,5 mọi cách cho F1-macro 0,528–0,532 (không xử lý 0,489); SMOTE và ADASYN giảm AUC 0,008 (p < 0,001); sau khi chọn ngưỡng, "không xử lý" (0,6056) ngang `class_weight` (0,6046) |
+| Mất cân bằng ([07](tabular/07_class_imbalance.ipynb)) | không xử lý, `class_weight`, Random Under/Over-sampling, SMOTE, ADASYN | **`class_weight="balanced"` + ngưỡng chọn bằng CV** | Ở ngưỡng 0,5 mọi cách cho F1-macro 0,528–0,532 (không xử lý 0,489); SMOTE và ADASYN giảm AUC 0,008 (p < 0,001); sau khi chọn ngưỡng bằng CV lồng, "không xử lý" (0,6044) ngang `class_weight` (0,6050, p = 0,61) |
 
 ### 2.2. Pipeline cuối và kết quả trên test
 
@@ -60,18 +60,19 @@ Mọi so sánh dùng 5-fold CV trên 25.000 review train; test chỉ dùng cho O
 | Làm sạch ([02](text/02_cleaning_tokenization.ipynb)) | thô, 9 bước, làm sạch mạnh tay, xóa cả điểm số, bỏ `!`/`?` | **9 bước** (HTML, cp1252, chữ thường, URL, mention, hashtag, số có điều kiện `x/10` → `rating_x`, ký tự đặc biệt giữ `!`/`?`, khoảng trắng) | \|V\| giảm 71,4% mà độ dài không đổi (KS D = 0,003). BoW + LR: 0,8791 so với thô 0,8728 (p = 0,010); xóa điểm số giảm còn 0,8740 (p = 0,0006) |
 | Tokenization ([02](text/02_cleaning_tokenization.ipynb)) | word (NLTK), sentence, character, **BPE tự cài** 1k/4k/16k | **word-level NLTK** | OOV theo lượt trên test 0,90% (văn bản thô 3,20%); BPE 16k OOV 0,002% nhưng token không phải từ thật nên không stemming/lemmatization được; character \|V\| = 41 |
 | Stop words ([03](text/03_stopwords_normalization.ipynb)) | giữ, bỏ theo NLTK, bỏ nhưng giữ phủ định | **bỏ, giữ `not`/`no`/`nor`/`n't`** | Naive Bayes +0,018 (p = 0,0001); LR không đổi (p ≥ 0,14). Giữ hay bỏ phủ định không khác có ý nghĩa (p 0,13–0,39); giữ vì bigram `not funny` chỉ 6,9% tích cực so với 47,9% của `funny` |
-| Dạng từ ([03](text/03_stopwords_normalization.ipynb)) | Porter, Snowball, WordNet, WordNet + POS | **không biến đổi** | Tỷ lệ gộp nhầm 13,6–28,5%; LR không cải thiện (p ≥ 0,10); WordNet + POS chậm gấp khoảng 50 lần Porter |
+| Dạng từ ([03](text/03_stopwords_normalization.ipynb)) | Porter, Snowball, WordNet, WordNet + POS | **không biến đổi** | Collision rate 13,6–28,5% (tỷ lệ dạng gốc gộp từ 2 loại từ trở lên, tính cả gộp đúng như `movie`/`movies`); 11–71 nhóm trộn cảm xúc; LR không cải thiện (p ≥ 0,10); WordNet + POS chậm gấp khoảng 50 lần Porter |
 | Vector hóa ([04](text/04_vectorization.ipynb)) | BoW, TF-IDF với n = 1, 2, 3; **Word2Vec skip-gram tự cài** (PyTorch) | **n-gram (1, 2)**, `min_df = 2` | BoW n = 1 → 2: 0,8821 → 0,8956 (p = 0,0001); n = 3 không thêm (p = 0,47). Word2Vec 0,8755, thua TF-IDF unigram 0,017. Silhouette và AUC cosine xếp hạng ngược với F1 |
 | Embedding câu ([05](text/05_sentence_embeddings.ipynb)) | `all-MiniLM-L6-v2` cắt 256 token / chia đoạn, ghép với TF-IDF | **không dùng** | Linear SVM: ST chia đoạn 0,8387 so với TF-IDF n = 2 0,9071; thua ở mọi cỡ dữ liệu 100–20.000; ghép không thêm (p = 0,44); encode chậm khoảng 450 lần. ST nhận ra `great movie` ≈ `excellent film` (0,878) nhưng cũng coi `good` ≈ `not good` (0,819) |
 
 ### 3.2. Pipeline cuối và kết quả trên test
 
-Chi tiết ở [notebook 06](text/06_final_pipeline.ipynb). **Bậc thang** trên 5-fold CV, mỗi bậc thêm một nhóm bước:
+Chi tiết ở [notebook 06](text/06_final_pipeline.ipynb). **Bậc thang** trên 5-fold CV, mỗi bậc thêm một thay đổi (riêng L1 đổi cả cách làm sạch lẫn cách tách từ):
 
 | Cấu hình | F1-macro CV | So với bậc trước |
 |---|---|---|
 | L0. Baseline: bỏ `<br />`, chữ thường, TF-IDF unigram, LR C = 1 | 0,8869 | |
-| L1. + làm sạch 9 bước, tách từ NLTK | 0,8895 | +0,0026 (4/5 fold, p = 0,054) |
+| L0b. + `min_df = 2` | 0,8864 | −0,0005 (1/5 fold, p = 0,28) |
+| L1. + làm sạch 9 bước, tách từ NLTK | 0,8895 | +0,0030 (4/5 fold, p = 0,036) |
 | L2. + bỏ stop words, giữ phủ định | 0,8927 | +0,0032 (5/5 fold, p = 0,025) |
 | L3. + bigram (C = 1) | 0,8919 | −0,0007 (p = 0,15) |
 | TF-IDF n = 2 + LR, C chọn bằng CV lồng (C = 30) | 0,9062 | +0,0142 so với L3 (5/5 fold, p < 0,0001) |
@@ -88,7 +89,7 @@ Chi tiết ở [notebook 06](text/06_final_pipeline.ipynb). **Bậc thang** trê
 
 - **Cải thiện có ý nghĩa:** +0,0152 F1-macro, khoảng tin cậy bootstrap 95% [0,0120; 0,0184]. Review trùng train–test không thổi phồng kết quả (bỏ đi chỉ giảm 0,0005).
 - **Test thấp hơn CV** ở cả baseline (−0,0041) và pipeline cuối (−0,0091). Một giải thích khả dĩ: train và test của IMDb lấy từ các bộ phim khác nhau, trong khi CV trộn review của cùng phim vào train và validation, nên những đặc trưng riêng của phim (tên phim, tên diễn viên) giúp ở CV nhưng không giúp trên test. Thứ hạng giữa hai mô hình không đổi.
-- **Phân tích lỗi** (tỷ lệ lỗi chung 10,2%): review có từ 3 từ chuyển ý trở lên khó hơn (11,6% so với 9,5%, p < 10⁻⁶); review có điểm `rating_x` dễ hơn (6,7% so với 10,5%), xác nhận quyết định giữ điểm số ở notebook 02; review có phủ định không còn khó hơn (p = 0,60). 87% lỗi nằm ở 40% review có độ tự tin thấp nhất. Trong các lỗi tự tin nhất, nhiều review có nội dung trái với nhãn (nhãn IMDb lấy từ số sao, ví dụ một review "pure genius … rating_9" mang nhãn tiêu cực), tức là nhiễu nhãn mà không bước tiền xử lý nào sửa được.
+- **Phân tích lỗi** (tỷ lệ lỗi chung 10,2%): review có từ 3 từ chuyển ý trở lên khó hơn (11,6% so với 9,5%, p < 10⁻⁶); review có điểm `rating_x` dễ hơn (6,7% so với 10,5%), xác nhận quyết định giữ điểm số ở notebook 02; review có phủ định đứng gần (`not good`, `didn't like`, 4.346 review) không khó hơn các review khác (10,4% so với 10,2%, p = 0,66). 87% lỗi nằm ở 40% review có độ tự tin thấp nhất. Trong các lỗi tự tin nhất, nhiều review có nội dung trái với nhãn (nhãn IMDb lấy từ số sao, ví dụ một review "pure genius … rating_9" mang nhãn tiêu cực), tức là nhiễu nhãn mà không bước tiền xử lý nào sửa được.
 - **Thảo luận.** Tiền xử lý văn bản kinh điển cho lợi ích nhỏ nhưng nhất quán. Lợi ích lớn đến từ việc giữ thông tin mang nhãn (điểm số, phủ định) và từ việc chọn siêu tham số điều chuẩn **cùng với** biểu diễn: kết luận "bigram không giúp TF-IDF" ở notebook 04 chỉ đúng khi C cố định bằng 1. Lỗi còn lại chủ yếu thuộc về giới hạn của túi từ (review vừa khen vừa chê, mỉa mai) và của nhãn, không còn là vấn đề tiền xử lý.
 
 ## 4. Thảo luận chung
