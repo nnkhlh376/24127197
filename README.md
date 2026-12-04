@@ -6,7 +6,7 @@
 cho **dữ liệu bảng** (Home Credit Default Risk) và **dữ liệu văn bản** (IMDb Movie Reviews).
 
 - Đề bài: <https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/>
-- Book: <https://nnkhlh376.github.io/data-preprocessing-24127197/>
+- Book: <https://nnkhlh376.github.io/24127197/>
 
 ## Dữ liệu
 

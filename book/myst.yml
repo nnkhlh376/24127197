@@ -2,7 +2,7 @@ version: 1
 project:
   title: Đồ án Tiền xử lý dữ liệu — 24127197
   description: Tiền xử lý dữ liệu bảng (Home Credit) và văn bản (IMDb) — Khai thác dữ liệu, HCMUS.
-  github: https://github.com/nnkhlh376/data-preprocessing-24127197
+  github: https://github.com/nnkhlh376/24127197
   exclude:
     - _build/**
   toc:
