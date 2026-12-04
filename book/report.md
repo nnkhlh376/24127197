@@ -44,7 +44,7 @@ Chi tiết ở [notebook 08](tabular/08_final_pipeline.ipynb). **Ablation** trê
 | D. Pipeline cuối, ngưỡng 0,5 | 0,5307 | 0,1600 | 0,6727 | 0,7469 |
 | D. Pipeline cuối, ngưỡng 0,69 | **0,6083** | 0,2495 | 0,3561 | 0,7469 |
 
-- **Khớp với CV:** F1-macro test nằm trong 1 độ lệch chuẩn của CV. AUC và AP trên test cao hơn CV khoảng 1,6–2,8 độ lệch chuẩn, nhưng ở **cả** baseline lẫn pipeline cuối, nên đó là đặc điểm của tập test chứ không phải dấu hiệu rò rỉ (rò rỉ sẽ làm điểm test thấp hơn CV).
+- **Khớp với CV:** F1-macro test nằm trong 1 độ lệch chuẩn của CV. AUC và AP trên test cao hơn CV khoảng 1,6–2,8 độ lệch chuẩn, nhưng ở **cả** baseline lẫn pipeline cuối. Baseline không có bước lựa chọn nào, nên cách giải thích hợp lý là tập test hơi dễ xếp hạng hơn các fold CV. Chiều chênh lệch tự nó không chứng minh được là không có rò rỉ; điều loại trừ rò rỉ là thiết kế: mọi bước học từ dữ liệu fit trong fold train, ngưỡng chọn trên xác suất out-of-fold, và test chỉ mở một lần.
 - **Loại lỗi:** baseline bỏ sót 98,7% hồ sơ vỡ nợ. Pipeline cuối ở ngưỡng 0,5 bắt 67% nhưng cảnh báo nhầm 31% hồ sơ tốt; ngưỡng 0,69 cân bằng hơn (bắt 36%, cảnh báo nhầm 9,4%, precision gấp 3 lần tỷ lệ nền).
 - **Thảo luận.** ROC và PR của baseline và pipeline cuối gần như trùng nhau: ba cấu hình trong bảng là ba điểm làm việc khác nhau trên **cùng một đường cong**. Với Logistic Regression trên 246 nghìn dòng, các bước tiền xử lý không làm mô hình xếp hạng rủi ro tốt hơn; thông tin dự báo tập trung ở ba cột `EXT_SOURCE_*` (67% importance của Gradient Boosting), và giới hạn AUC ≈ 0,75 là giới hạn của bảng `application`. Vấn đề thực sự của bài toán là mất cân bằng lớp và chọn ngưỡng.
 
