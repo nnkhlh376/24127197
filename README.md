@@ -54,6 +54,19 @@ data/        raw/ (không commit), processed/, splits/
 results/     bảng và hình từ thí nghiệm thật
 ```
 
+### Phần tự cài đặt
+
+Đề chỉ cho dùng các thư viện được liệt kê, nên những phương pháp không có trong các thư viện đó được tự cài lại bằng numpy, scipy, scikit-learn hoặc PyTorch:
+
+| Ở đâu | Nội dung | Dùng trong |
+|---|---|---|
+| `src/umap.py` | UMAP: đồ thị kNN mờ, khởi tạo phổ, tối ưu cross-entropy bằng SGD với negative sampling | tabular/06 |
+| `src/word2vec.py` | Word2Vec skip-gram với negative sampling (PyTorch) | text/04 |
+| `src/bpe.py` | Byte-Pair Encoding (học phép ghép trên train, áp dụng lên test) | text/02 |
+| `src/transformers.py` | `Winsorizer` (cắt theo phân vị), `BinaryEncoder`, `FrequencyEncoder` | tabular/04, 05 |
+| notebook tabular/02 | Little's MCAR test (ước lượng EM) | tabular/02 |
+| notebook text/01 | Word cloud (matplotlib, đặt chữ theo xoắn ốc, tránh chồng bằng hộp bao) | text/01 |
+
 ## Chạy lại
 
 Cần Python 3.12. Tạo môi trường ảo và cài thư viện với **version cố định** trong `requirements.txt`.
